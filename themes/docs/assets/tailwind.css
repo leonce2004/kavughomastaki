@@ -1,0 +1,143 @@
+@import 'tailwindcss';
+@source './layouts/**/*.html.twig';
+@source inline('dark:brightness-90');
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary-50: var(--color-blue-50);
+  --color-primary-100: var(--color-blue-100);
+  --color-primary-200: var(--color-blue-200);
+  --color-primary-300: var(--color-blue-300);
+  --color-primary-400: var(--color-blue-400);
+  --color-primary-500: var(--color-blue-500);
+  --color-primary-600: var(--color-blue-600);
+  --color-primary-700: var(--color-blue-700);
+  --color-primary-800: var(--color-blue-800);
+  --color-primary-900: var(--color-blue-900);
+  --color-primary-950: var(--color-blue-950);
+  --color-secondary-50: var(--color-slate-50);
+  --color-secondary-100: var(--color-slate-100);
+  --color-secondary-200: var(--color-slate-200);
+  --color-secondary-300: var(--color-slate-300);
+  --color-secondary-400: var(--color-slate-400);
+  --color-secondary-500: var(--color-slate-500);
+  --color-secondary-600: var(--color-slate-600);
+  --color-secondary-700: var(--color-slate-700);
+  --color-secondary-800: var(--color-slate-800);
+  --color-secondary-900: var(--color-slate-900);
+  --color-secondary-950: var(--color-slate-950);
+}
+
+@plugin '@tailwindcss/typography' {
+  className: markdown;
+}
+
+@import './css/search.css';
+@import './css/highlight.css';
+@import './css/tocbot.css';
+@import './css/notes.css' layer(components);
+
+@utility formselect {
+  @apply p-1 border rounded-xs border-primary-50 border-black/25;
+  #sidebar & {
+    @apply border-none;
+  }
+}
+
+@utility selector {
+  @apply border-0 cursor-pointer bg-inherit text-inherit;
+  &:hover {
+    @apply text-inherit;
+  }
+  & option {
+    @apply bg-primary-50 dark:bg-primary-950 text-primary-950 dark:text-secondary-100;
+  }
+}
+
+@layer base {
+  /* links */
+  main a,
+  footer a {
+    @apply text-primary-700 dark:text-primary-400;
+  }
+  main a:hover,
+  footer a:hover {
+    @apply underline;
+  }
+  /* hx */
+  h1, h2, h3, h4 {
+    @apply text-primary-950;
+    @apply dark:text-secondary-100;
+  }
+  /* header */
+  header a {
+    @apply hover:no-underline hover:opacity-75
+  }
+  header .navbar-item {
+    @apply text-primary-100 hover:text-primary-50;
+  }
+  /* sidebar */
+  #sidebar div.group-title {
+    @apply uppercase font-semibold text-sm text-secondary-600 dark:text-secondary-200;
+  }
+  #sidebar ol {
+    @apply list-none p-0 mb-2;
+  }
+  #sidebar ol:last-child {
+    @apply mb-0;
+  }
+  #sidebar li {
+    @apply my-1;
+  }
+  #sidebar li:last-child {
+    @apply mb-0;
+  }
+  #sidebar li>a {
+    @apply text-secondary-800 dark:text-secondary-300 px-2.5 py-1.5 no-underline font-medium;
+  }
+  #sidebar li>a.active,
+  #sidebar li>a:hover {
+    @apply rounded-sm bg-primary-200 dark:text-secondary-800;
+  }
+  #sidebar li>a.active {
+    @apply text-primary-700;
+  }
+  /* on this page */
+  main details li {
+    @apply m-2;
+  }
+  main details a,
+  main details a:hover {
+    @apply no-underline text-inherit;
+  }
+  /* article */
+  article.markdown figcaption,
+  article.markdown .note a {
+    @apply text-inherit;
+  }
+  article .anchor-title {
+    @apply pl-2;
+  }
+  article.markdown img {
+    @apply mx-auto;
+  }
+  article.markdown figcaption {
+    @apply text-center;
+  }
+  /* on this page ToC */
+  #on-this-page ul {
+    @apply list-none;
+  }
+  #on-this-page-toc,
+  #on-this-page-toc a {
+    @apply text-primary-700 dark:text-primary-400;
+  }
+}
+
+@layer components {
+  .button {
+    @apply px-6 py-2.5 rounded-full hover:no-underline transition-colors duration-300 ease-in-out;
+    @apply bg-primary-700 hover:bg-primary-900 text-white dark:text-white hover:text-white dark:hover:text-white text-base font-bold;
+  }
+}
